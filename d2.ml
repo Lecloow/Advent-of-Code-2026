@@ -37,18 +37,15 @@ let main () =
   match li with 
   | [] -> ()
   | hd :: tl ->
-    if hd = 'r' then
-      pos.(0) <- pos.(0) + 1
-    else if hd = 'o' then
-      pos.(1) <- pos.(1) + 1
-    else if hd = 'y' then
-      pos.(2) <- pos.(2) + 1
-    else if hd = 'g' then
-      pos.(3) <- pos.(3) + 1
-    else if hd = 'b' then
-      pos.(4) <- pos.(4) + 1
-    else 
-      pos.(5) <- pos.(5) + 1;
+    let () = 
+      match hd with
+      | 'r' -> pos.(0) <- pos.(0) + 1
+      | 'o' -> pos.(1) <- pos.(1) + 1
+      | 'y' -> pos.(2) <- pos.(2) + 1
+      | 'g' -> pos.(3) <- pos.(3) + 1
+      | 'b' -> pos.(4) <- pos.(4) + 1
+      | _ -> pos.(5) <- pos.(5) + 1
+    in
     aux tl
   in 
   aux l;
