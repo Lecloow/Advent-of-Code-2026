@@ -30,7 +30,6 @@ let calculateLength l =
 
 
 let main () = 
-(* Ya pas de g *)
   let l = read_input stdin in
   let pos = [|0; 0; 0; 0; 0; 0|] in
   let rec aux li =
@@ -51,8 +50,6 @@ let main () =
   aux l;
   print_int pos.(0);
   print_newline ();
-  let length = 6*(pos.(4)) + 4 + 6*(pos.(2)-1) + 5 + 6 * (pos.(1)-1) +  5 + 6 * (pos.(0)-1) + 5 + 6 * (pos.(5) -1) in 
+  let length = 6*pos.(4) + 4 + 6*(pos.(2)-1) + 5 + 6 * (pos.(1)-1) +  5 + 6 * (pos.(0)-1) + 5 + 6 * (pos.(5) -1) in 
   print_int length
 let () = main () 
-
-  (* entre 5828 et 5834 *)
