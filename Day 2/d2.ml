@@ -6,14 +6,13 @@ let rec read_input file =
 
 let calculateLength l =
   let allPositions = [|'r'; 'o'; 'y'; 'g'; 'b'; 'v'|] in 
-  let currentPos = ref 'r' in
   let length = ref 0 in
   let index = ref 0 in
   let rec aux li =
     match li with
     | [] -> print_int !length
     | hd :: tl -> 
-      if hd = !currentPos then 
+      if hd = allPositions.(!index) then 
         length := !length + 6 
       else 
         while hd <> allPositions.(!index) do 
@@ -23,7 +22,6 @@ let calculateLength l =
             index := !index + 1;
           length := !length + 1;
         done;
-      currentPos := allPositions.(!index);
       aux tl
   in
   aux l
@@ -32,6 +30,7 @@ let calculateLength l =
 let main () = 
   let l = read_input stdin in
   let pos = [|0; 0; 0; 0; 0; 0|] in
+  let () = calculateLength l in
   let rec aux li =
   match li with 
   | [] -> ()
@@ -48,8 +47,7 @@ let main () =
     aux tl
   in 
   aux l;
-  print_int pos.(0);
-  print_newline ();
   let length = 6*pos.(4) + 4 + 6*(pos.(2)-1) + 5 + 6 * (pos.(1)-1) +  5 + 6 * (pos.(0)-1) + 5 + 6 * (pos.(5) -1) in 
+  print_newline ();
   print_int length
 let () = main () 
